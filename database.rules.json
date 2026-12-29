@@ -1,0 +1,85 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".write": "auth != null && $room.matches(/^[A-HJ-NP-Z2-9]{12}$/) && ((!data.exists() && newData.child('meta/owner').val() === auth.uid && newData.hasChildren(['meta','state']) && !newData.child('viewers').exists() && !newData.child('answers').exists()) || (data.child('meta/owner').val() === auth.uid && !newData.exists()))",
+        "meta": {
+          ".read": "auth != null && data.child('expires').val() > now",
+          ".validate": "newData.hasChildren(['owner','created','expires']) && newData.child('owner').isString() && newData.child('owner').val() === auth.uid && newData.child('created').isNumber() && newData.child('created').val() > now - 120000 && newData.child('created').val() < now + 120000 && newData.child('expires').isNumber() && newData.child('expires').val() > now && newData.child('expires').val() <= now + 604920000",
+          "owner": {},
+          "created": {},
+          "expires": {},
+          "$other": {
+            ".validate": false
+          }
+        },
+        "state": {
+          ".read": "auth != null && root.child('rooms/'+$room+'/meta/expires').val() > now",
+          ".write": "auth != null && root.child('rooms/'+$room+'/meta/owner').val() === auth.uid && root.child('rooms/'+$room+'/meta/expires').val() > now && newData.exists()",
+          ".validate": "newData.hasChildren(['json','updated','roundId','accepting'])",
+          "json": {
+            ".validate": "newData.isString() && newData.val().length <= 60000"
+          },
+          "updated": {
+            ".validate": "newData.isNumber() && newData.val() >= now - 120000 && newData.val() <= now + 120000"
+          },
+          "roundId": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9_-]{1,60}$/)"
+          },
+          "accepting": {
+            ".validate": "newData.isBoolean()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "viewers": {
+          ".read": "auth != null && root.child('rooms/'+$room+'/meta/owner').val() === auth.uid",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms/'+$room+'/meta/expires').val() > now",
+            ".validate": "newData.hasChildren(['updated','role','audio'])",
+            "updated": {
+              ".validate": "newData.isNumber() && newData.val() >= now - 120000 && newData.val() <= now + 120000"
+            },
+            "role": {
+              ".validate": "newData.val() === 'tv' || newData.val() === 'player'"
+            },
+            "audio": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "answers": {
+          ".read": "auth != null && root.child('rooms/'+$room+'/meta/owner').val() === auth.uid",
+          "$round": {
+            "$uid": {
+              ".read": "auth != null && auth.uid === $uid && root.child('rooms/'+$room+'/meta/expires').val() > now",
+              ".write": "auth != null && auth.uid === $uid && newData.exists() && root.child('rooms/'+$room+'/meta/expires').val() > now && root.child('rooms/'+$room+'/state/accepting').val() === true && root.child('rooms/'+$room+'/state/roundId').val() === $round",
+              ".validate": "newData.hasChildren(['name','text','updated'])",
+              "name": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+              },
+              "text": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+              },
+              "updated": {
+                ".validate": "newData.isNumber() && newData.val() >= now - 120000 && newData.val() <= now + 120000"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
