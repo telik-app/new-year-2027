@@ -1,0 +1,24 @@
+name: Assemble original New Year mix
+on:
+  push:
+    branches: [main]
+    paths: ['mix-parts/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble and verify the original MP3
+        run: |
+          set -euo pipefail
+          cat mix-parts/part-{00,01,02,03,04} > new-year-mix.mp3
+          echo 'fc14d46a22451680a639320a651afed8036d9b9de1b5ca87bd6cf6cd4752cffc  new-year-mix.mp3' | sha256sum -c -
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add new-year-mix.mp3
+          git rm -r mix-parts
+          git commit -m 'Assemble original New Year mix (lossless)'
+          git push origin HEAD:main
