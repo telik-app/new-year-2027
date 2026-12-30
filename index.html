@@ -220,6 +220,29 @@ button.home-action:hover:not(:disabled){background:linear-gradient(145deg,#263f5
 @media(max-width:420px){body[data-screen="home"] .shell{padding-inline:10px}body[data-screen="home"] #app{padding-top:8px}.home-hero{padding:20px 15px;min-height:330px}.home-hero h1{font-size:37px}.home-year{font-size:39px}.home-launch button{flex-basis:100%!important;min-height:55px;padding:9px 12px}.home-launch small{font-size:11px}.home-choices{grid-template-columns:1fr 1fr}.home-action:not(.home-tv) .home-action-top{flex-direction:column;gap:7px}.home-action:not(.home-tv){min-height:175px}.home-tv-buttons button,.home-tv-buttons a{min-height:45px;padding:8px 5px}.home-utilities button{padding:6px;font-size:12px}.home-telik small{font-size:11px}}
 @media (orientation:landscape) and (max-height:540px){.home-hero{min-height:280px;padding:18px 22px}.home-hero h1{font-size:38px}.home-year{font-size:33px}.home-tagline{margin:8px 0;font-size:15px}.home-details{margin-bottom:9px}.home-launch button{min-height:50px}.home-action{min-height:165px}}
 @media(prefers-reduced-motion:reduce){.home-dashboard button,.home-dashboard a{transition:none!important}}
+/* 1.3.6 — праздничное игровое меню; оформление остальных экранов не меняется. */
+body[data-screen="menu"]{overflow-x:hidden;background:radial-gradient(ellipse at 50% 0%,#214664 0%,transparent 66%),radial-gradient(ellipse at 0% 40%,#214c4055,transparent 36%),radial-gradient(ellipse at 100% 80%,#68213a55,transparent 40%),linear-gradient(90deg,#091625e8,#091625fc 24%,#091625fc 76%,#091625e8),url('home-party.webp') center/cover fixed,#091625}
+body[data-screen="menu"] .shell{max-width:1640px;padding-inline:clamp(12px,2.7vw,34px)}
+body[data-screen="menu"] .top{margin:14px 0 8px}
+body[data-screen="menu"] .top h2{color:#ffdf9c;font-size:clamp(25px,3vw,39px);letter-spacing:-.03em}
+body[data-screen="menu"] .games{gap:10px;margin:12px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-screen="menu"] .game{position:relative;min-height:clamp(86px,10.5vh,123px);padding:16px;grid-template-columns:48px minmax(0,1fr);gap:12px;border:1px solid #e8ca872c;box-shadow:0 6px 16px #030b1844;overflow:hidden;text-align:left;background:linear-gradient(120deg,#223d55,#16283c)}
+body[data-screen="menu"] .game:nth-child(4n+2){background:linear-gradient(120deg,#523247,#2c263c)}
+body[data-screen="menu"] .game:nth-child(4n+3){background:linear-gradient(120deg,#185053,#19363d)}
+body[data-screen="menu"] .game:nth-child(4n){background:linear-gradient(120deg,#514134,#293040)}
+body[data-screen="menu"] .game .symbol{font-size:clamp(24px,2.5vw,36px);display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#ffffff0b}
+body[data-screen="menu"] .game strong{font-size:clamp(16px,1.9vw,25px);line-height:1.13}
+body[data-screen="menu"] .game small{font-size:clamp(11px,1vw,14px);color:#c6d6e8}
+body[data-screen="menu"] .game:hover:not(:disabled),body[data-screen="menu"] .game:focus-visible{border-color:#ffda8b;box-shadow:0 0 22px #ffda8b22;transform:translateY(-2px)}
+body[data-screen="menu"] .game:disabled{opacity:.55}
+body[data-screen="menu"] .filters button{font-size:14px;min-height:35px}
+body[data-screen="menu"] .scores{margin:8px 0}
+body[data-screen="menu"] #app{position:relative}
+@media(min-width:851px) and (max-height:850px){body[data-screen="menu"] .top{margin:8px 0 5px}body[data-screen="menu"] .top h2{font-size:30px}body[data-screen="menu"] .games{gap:7px;margin:8px 0}body[data-screen="menu"] .game{min-height:clamp(70px,9.3vh,84px);padding:10px 12px;gap:8px;grid-template-columns:38px minmax(0,1fr)}body[data-screen="menu"] .game .symbol{width:37px;height:37px;font-size:26px}body[data-screen="menu"] .game strong{font-size:clamp(16px,1.65vw,22px)}body[data-screen="menu"] .game small{font-size:12px}}
+@media(max-width:850px){body[data-screen="menu"] .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}body[data-screen="menu"] .game{grid-template-columns:32px minmax(0,1fr);gap:8px;padding:12px;min-height:88px}body[data-screen="menu"] .game .symbol{width:32px;height:36px;font-size:24px}body[data-screen="menu"] #app::before,body[data-screen="menu"] #app::after{display:none}}
+@media(max-width:390px){body[data-screen="menu"] .game{padding:9px;grid-template-columns:24px minmax(0,1fr);gap:5px}body[data-screen="menu"] .game .symbol{width:24px;height:30px;font-size:19px}body[data-screen="menu"] .game strong{font-size:14px}body[data-screen="menu"] .game small{font-size:10px}}
+.home-utilities a.auto-party-link{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #f4c77855;border-radius:10px;text-decoration:none;background:#d7af5c14;color:#ffe1a0;font-size:14px;font-weight:700}
+
 </style></head>
 <body><div class="lights"></div><div class="snow" id="snow" aria-hidden="true"></div><main class="shell"><header><button id="navBack" class="top-back hidden" onclick="compactBack()" title="Назад" aria-label="Назад">‹</button><div class="brand"><div class="emblem">✦</div><div><strong id="brandTitle">Новый год 2027</strong></div></div><div class="live-count" id="countdown"><span>До Нового года</span><strong id="countDigits">—</strong></div><details id="utilityMenu" class="utility-menu"><summary class="utility-toggle" aria-label="Меню">☰</summary><div class="utility-sheet" onclick="if(event.target.closest('button'))compactCloseMenu()"><div id="roundTools"></div><div id="planTools"></div><button id="sound" onclick="toggleSound()">🔊 Звук</button><button id="themeBtn" onclick="toggleTheme()">♫ Заставка</button><button id="dualButton" onclick="dualPanel()">📺 Два экрана</button><button onclick="full()">⛶ На весь экран</button><div class="utility-separator"></div><button onclick="menu()">🎲 Конкурсы</button><button onclick="openPlan()">📋 Сценарий</button><button onclick="scoreView()">🏆 Результаты</button><button onclick="loadSetup()">⚙ Настройки</button><button onclick="openTV()">▶ Прямой эфир</button><button onclick="openDisco()">♫ Дискотека</button></div></details></header><div id="planStrip"></div><div id="app"></div></main><div id="confetti" class="confetti"></div><div id="toast" class="toast hidden" role="status"></div><aside id="newYearWarning" class="new-year-warning hidden" role="status" aria-live="polite"></aside><div id="midnight" class="midnight hidden" role="dialog" aria-modal="true" aria-label="Встреча Нового года"><div class="midnight-sky" id="midnightSky"></div><div class="midnight-content" id="midnightContent"></div></div>
 
@@ -532,6 +555,7 @@ function compactLayout(){
  if(rt)rt.replaceChildren();if(pt)pt.replaceChildren();
  let app=$('app');if(!app)return;
  if(['play','rules','board'].includes(screen)&&pt){let strip=$('planStrip')?.querySelector('.plan-strip');if(strip)pt.appendChild(strip)}
+ if(screen==='home'){const u=app.querySelector('.home-utilities');if(u&&!u.querySelector('.auto-party-link')){const a=document.createElement('a');a.className='auto-party-link';a.href='auto-party.html';a.textContent='🤖 Автоведущий (бета)';u.prepend(a)}}
  if(screen!=='play'&&screen!=='rules')return;
  let stage=app.querySelector('.stage');if(!stage)return;
  let controls=stage.querySelector(':scope > .controls');let body=document.createElement('div');body.className='round-body';
