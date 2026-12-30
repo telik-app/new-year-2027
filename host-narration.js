@@ -15,7 +15,7 @@
  function fallback(t,s){if(t!==token||s!==step||s.finished||s.mode==='fallback')return;clearInterval(timer);timer=0;if(player){player.onended=null;player.onerror=null;try{player.pause();player.removeAttribute('src');player.load()}catch{}}
   s.mode='fallback';s.pending=false;
   let remain=readingDuration(s.text), last=Date.now();
-  if(enabled&&'speechSynthesis' in window){try{let ru=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ru'));if(ru||!speechSynthesis.getVoices().length){const u=new SpeechSynthesisUtterance(s.text);u.lang='ru-RU';if(ru)u.voice=ru;u.rate=.94;u.onend=()=>finish(t,s);u.onerror=()=>{remain=Math.min(remain,readingDuration(s.text));};remain+=9000;speechSynthesis.speak(u);if(paused)speechSynthesis.pause();}}catch{}}
+  if(enabled&&'speechSynthesis' in window){try{let ru=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ru'));{const u=new SpeechSynthesisUtterance(s.text);u.lang='ru-RU';if(ru)u.voice=ru;u.rate=.94;u.onend=()=>finish(t,s);u.onerror=()=>{remain=Math.min(remain,readingDuration(s.text));};remain+=9000;speechSynthesis.speak(u);if(paused)speechSynthesis.pause();}}catch{}}
   timer=setInterval(()=>{if(t!==token||s!==step)return;const now=Date.now();if(!paused)remain-=Math.min(1000,now-last);last=now;if(remain<=0)finish(t,s)},100);
  }
  function playFile(t,s,src){if(!player||!enabled){fallback(t,s);return;}
